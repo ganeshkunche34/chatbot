@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  chatbot-api:
+    build: .
+    container_name: ollama-chatbot-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Use host.docker.internal to access Ollama running on the host machine
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=tinyllama
+    # Add host resolution support for host.docker.internal across platforms
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
